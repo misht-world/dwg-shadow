@@ -17,5 +17,5 @@ Copy-Item $src $target -Recurse
 Get-ChildItem $target -Recurse -File | Unblock-File
 
 Write-Host "DwgShadow installed: $target"
-Write-Host 'Start AutoCAD and type SHD (shadows) or SHDSERIES (shadow series).'
-Write-Host 'DwgShadow установлен. Запустите AutoCAD и введите SHD (тени) или SHDSERIES (серия теней).'
+Write-Host 'Start AutoCAD and type SHD (shadows) or SSHD (shadow series).'
+Write-Host 'DwgShadow установлен. Запустите AutoCAD и введите SHD (тени) или SSHD (серия теней).'

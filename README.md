@@ -41,9 +41,9 @@ For good-looking plans when no exact date or time is needed:
 
 Heights come from labels inside the contours where there are any. Buildings without a label get the default floors. If only some buildings have labels, the unlabelled ones are highlighted in red during the preview and the command line says how many there are. The **Floors** option changes their floors on the fly. **Select** picks buildings instead of using the whole layer.
 
-## Updating shadows (SHDUPDATE)
+## Updating shadows (USHD)
 
-Changed a height label or a building contour? Type `SHDUPDATE`. All DwgShadow shadows on the shadow layer are rebuilt: each building keeps the sun it was built with, takes its height from its label (or keeps its previous height when it has none), and shadows of deleted buildings disappear. Shadow series are not updated — rebuild them with `SHDSERIES`.
+Changed a height label or a building contour? Type `USHD`. All DwgShadow shadows on the shadow layer are rebuilt: each building keeps the sun it was built with, takes its height from its label (or keeps its previous height when it has none), and shadows of deleted buildings disappear. Shadow series are not updated — rebuild them with `SSHD`.
 
 ## Commands
 
@@ -51,9 +51,11 @@ Changed a height label or a building contour? Type `SHDUPDATE`. All DwgShadow sh
 |---|---|
 | `SHD` | Shadow dialog |
 | `FSHD` | Fast shadow: pick two points, see the shadows follow the cursor |
-| `SHDUPDATE` | Update shadows after heights (labels) or building contours changed |
-| `SHDSERIES` | Shadow series dialog |
-| `-SHD`, `-SHDSERIES` | Same without a dialog, using the last saved settings (scripts, quick rebuilds) |
+| `USHD` | Update shadows after heights (labels) or building contours changed |
+| `SSHD` | Shadow series dialog |
+| `-SHD`, `-SSHD` | Same without a dialog, using the last saved settings (scripts, quick rebuilds) |
+
+The names used up to 1.3 (`SHDSERIES`, `-SHDSERIES`, `SHDUPDATE`) still work. A short command reference is in the **Commands** section of the `SHD` dialog.
 
 ## Installation
 

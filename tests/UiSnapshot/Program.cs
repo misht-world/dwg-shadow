@@ -35,7 +35,7 @@ static class Program
             s1.FillDefaults();
             Snap(new ShadowWindow(new DialogModel(s1, layers)), Path.Combine(outDir, $"shadow-{sfx}.png"));
 
-            var s2 = new ShadowSettings { Language = lang, ExpLocation = true, ExpLabels = true, ExpStyle = true, HeightMode = HeightMode.FromText };
+            var s2 = new ShadowSettings { Language = lang, ExpLocation = true, ExpLabels = true, ExpStyle = true, ExpHelp = true, HeightMode = HeightMode.FromText };
             s2.FillDefaults();
             Snap(new ShadowWindow(new DialogModel(s2, layers)), Path.Combine(outDir, $"shadow-expanded-{sfx}.png"));
 

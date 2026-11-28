@@ -32,15 +32,15 @@ namespace DwgShadow
         [CommandMethod("DWGSHADOW", "SHD", CommandFlags.Modal)]
         public void Shadow() => Guard("SHD", doc => Ui.ShowShadowDialog(doc));
 
-        [CommandMethod("DWGSHADOW", "SHDSERIES", CommandFlags.Modal)]
-        public void Series() => Guard("SHDSERIES", doc => Ui.ShowSeriesDialog(doc));
+        [CommandMethod("DWGSHADOW", "SSHD", CommandFlags.Modal)]
+        public void Series() => Guard("SSHD", doc => Ui.ShowSeriesDialog(doc));
 
         /// <summary>No dialog — uses the saved settings (for scripts and quick rebuilds).</summary>
         [CommandMethod("DWGSHADOW", "-SHD", CommandFlags.Modal)]
         public void ShadowNoDialog() => Guard("-SHD", doc => ShadowRunner.Build(doc, Settings.Load()));
 
-        [CommandMethod("DWGSHADOW", "-SHDSERIES", CommandFlags.Modal)]
-        public void SeriesNoDialog() => Guard("-SHDSERIES", doc => ShadowRunner.BuildSeries(doc, Settings.Load()));
+        [CommandMethod("DWGSHADOW", "-SSHD", CommandFlags.Modal)]
+        public void SeriesNoDialog() => Guard("-SSHD", doc => ShadowRunner.BuildSeries(doc, Settings.Load()));
 
         /// <summary>Fast shadow: two points set direction and length, live preview while dragging.</summary>
         [CommandMethod("DWGSHADOW", "FSHD", CommandFlags.Modal)]
@@ -51,8 +51,18 @@ namespace DwgShadow
         });
 
         /// <summary>Rebuilds the shadows on the shadow layer after heights (labels) or contours changed.</summary>
+        [CommandMethod("DWGSHADOW", "USHD", CommandFlags.Modal)]
+        public void UpdateShadows() => Guard("USHD", doc => ShadowRunner.Update(doc, Settings.Load()));
+
+        // Names used up to 1.3 — kept so existing scripts and habits keep working.
+        [CommandMethod("DWGSHADOW", "SHDSERIES", CommandFlags.Modal)]
+        public void SeriesOld() => Series();
+
+        [CommandMethod("DWGSHADOW", "-SHDSERIES", CommandFlags.Modal)]
+        public void SeriesNoDialogOld() => SeriesNoDialog();
+
         [CommandMethod("DWGSHADOW", "SHDUPDATE", CommandFlags.Modal)]
-        public void UpdateShadows() => Guard("SHDUPDATE", doc => ShadowRunner.Update(doc, Settings.Load()));
+        public void UpdateShadowsOld() => UpdateShadows();
 
         /// <summary>Any error goes to the command line and the log; AutoCAD keeps running.</summary>
         static void Guard(string name, Action<Document> action)

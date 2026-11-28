@@ -22,4 +22,4 @@ $target = Join-Path $env:APPDATA 'Autodesk\ApplicationPlugins\DwgShadow.bundle'
 if (Test-Path $target) { Remove-Item $target -Recurse -Force }
 Copy-Item $bundleSrc $target -Recurse
 Write-Host "Installed: $target"
-Write-Host 'Start AutoCAD and type SHD (shadows) or SHDSERIES (shadow series).'
+Write-Host 'Start AutoCAD and type SHD (shadows) or SSHD (shadow series).'

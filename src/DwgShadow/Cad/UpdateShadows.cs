@@ -10,7 +10,7 @@ namespace DwgShadow.Cad
 {
     public static partial class ShadowRunner
     {
-        // ================================================================== SHDUPDATE
+        // ================================================================== USHD
 
         /// <summary>
         /// Rebuilds every DwgShadow shadow on the shadow layer after buildings or labels changed.

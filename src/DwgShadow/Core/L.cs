@@ -39,7 +39,7 @@ namespace DwgShadow.Core
             ["btn.build"] = ("Построить", "Build"),
             ["btn.cancel"] = ("Отмена", "Cancel"),
             ["btn.series"] = ("Серия теней…", "Shadow series…"),
-            ["btn.series.tip"] = ("Тени на несколько моментов дня (команда SHDSERIES)", "Shadows for several times of day (SHDSERIES command)"),
+            ["btn.series.tip"] = ("Тени на несколько моментов дня (команда SSHD)", "Shadows for several times of day (SSHD command)"),
             ["lang"] = ("Язык", "Language"),
             ["lang.auto"] = ("Авто", "Auto"),
 
@@ -98,6 +98,13 @@ namespace DwgShadow.Core
 
             // ---- appearance
             ["exp.style"] = ("Оформление", "Appearance"),
+            ["exp.help"] = ("Справка по командам", "Commands"),
+            ["help.shd"] = ("это окно: тени по дате и времени или с заданным солнцем.", "this dialog: shadows for a date and time or a given sun."),
+            ["help.fshd"] = ("быстрые тени: укажите две точки, тени следуют за курсором. Вектор — тень самого высокого здания.",
+                             "fast shadows: pick two points, shadows follow the cursor. The vector is the shadow of the tallest building."),
+            ["help.ushd"] = ("обновить тени после изменения подписей этажности или контуров.", "update shadows after height labels or contours changed."),
+            ["help.sshd"] = ("серия теней за день (часы, подписи времени, общая зона).", "shadow series for a day (times, time labels, combined zone)."),
+            ["help.nodlg"] = ("то же без окна, с последними настройками.", "the same without a dialog, using the last settings."),
             ["outlayer"] = ("Слой теней", "Shadow layer"),
             ["color"] = ("Цвет", "Color"),
             ["units"] = ("Единицы чертежа", "Drawing units"),
@@ -179,9 +186,8 @@ namespace DwgShadow.Core
                                 "The sun is below {0:0.#}° for the whole range. Change the date or time range."),
 
             // ---- command line
-            ["msg.loaded"] = ("DwgShadow {0} загружен. Команды: SHD — тени, FSHD — быстрые тени двумя точками, SHDUPDATE — обновить тени, SHDSERIES — серия теней (-SHD, -SHDSERIES — без окна).",
-                              "DwgShadow {0} loaded. Commands: SHD — shadows, FSHD — quick shadows by two points, SHDUPDATE — update shadows, SHDSERIES — shadow series (-SHD, -SHDSERIES — no dialog)."),
-            ["msg.prefix"] = ("Тени: ", "Shadows: "),
+            ["msg.loaded"] = ("DwgShadow {0} загружен. Команды: SHD — тени, FSHD — быстрые тени, USHD — обновить, SSHD — серия (-SHD, -SSHD — без окна).",
+                              "DwgShadow {0} loaded. Commands: SHD — shadows, FSHD — fast shadows, USHD — update, SSHD — series (-SHD, -SSHD — no dialog)."),
             ["msg.error"] = ("ошибка — {0}\nПодробности в журнале: {1}", "error — {0}\nDetails in the log: {1}"),
             ["msg.belowh"] = ("солнце под горизонтом ({0:0.0}°). Построение отменено.", "the sun is below the horizon ({0:0.0}°). Cancelled."),
             ["msg.low"] = ("солнце слишком низко ({0:0.0}° < {1:0.#}°), тени были бы слишком длинными. Построение отменено.",

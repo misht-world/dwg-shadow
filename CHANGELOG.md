@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org/); the version is set once in `src/DwgShadow/DwgShadow.csproj`.
 
+## [1.4.0] — 2026-11-28
+
+### Changed
+- Shorter command names: `USHD` (update shadows, was `SHDUPDATE`), `SSHD` (shadow series, was `SHDSERIES`), `-SSHD` (was `-SHDSERIES`). The old names still work.
+
+### Added
+- "Commands" section in the `SHD` dialog: a short reference of all commands.
+
 ## [1.3.0] — 2026-11-28
 
 ### Added
@@ -61,5 +69,6 @@ First release. A rewrite of the old Python/COM script (`old/`) as an in-process 
 [1.1.1]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.1.1
 [1.1.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.1.0
 [1.0.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.0.0
+[1.4.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.4.0
 [1.3.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.3.0
 [1.2.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.2.0

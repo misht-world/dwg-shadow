@@ -68,7 +68,7 @@ namespace DwgShadow.Core
 
         // ---- UI state
         UiLanguage _language = UiLanguage.Auto;
-        bool _expLocation, _expLabels, _expStyle;
+        bool _expLocation, _expLabels, _expStyle, _expHelp;
 
         public SourceMode SourceMode { get => _sourceMode; set => Set(ref _sourceMode, value); }
         public string SourceLayer { get => _sourceLayer; set => Set(ref _sourceLayer, value ?? ""); }
@@ -127,6 +127,7 @@ namespace DwgShadow.Core
         public bool ExpLocation { get => _expLocation; set => Set(ref _expLocation, value); }
         public bool ExpLabels { get => _expLabels; set => Set(ref _expLabels, value); }
         public bool ExpStyle { get => _expStyle; set => Set(ref _expStyle, value); }
+        public bool ExpHelp { get => _expHelp; set => Set(ref _expHelp, value); }
 
         // ------------------------------------------------------------ derived
 

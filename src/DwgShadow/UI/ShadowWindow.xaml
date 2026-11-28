@@ -103,6 +103,42 @@
                         </StackPanel>
                     </Grid>
                 </Expander>
+                <Expander Header="{ui:T exp.help}" IsExpanded="{Binding S.ExpHelp}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid.Resources>
+                            <Style x:Key="Cmd" TargetType="TextBlock">
+                                <Setter Property="FontFamily" Value="Consolas" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                                <Setter Property="Margin" Value="0,2,10,2" />
+                            </Style>
+                            <Style x:Key="Desc" TargetType="TextBlock">
+                                <Setter Property="TextWrapping" Value="Wrap" />
+                                <Setter Property="Margin" Value="0,2,0,2" />
+                            </Style>
+                        </Grid.Resources>
+                        <TextBlock Style="{StaticResource Cmd}" Text="SHD" />
+                        <TextBlock Grid.Column="1" Style="{StaticResource Desc}" Text="{ui:T help.shd}" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource Cmd}" Text="FSHD" />
+                        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Desc}" Text="{ui:T help.fshd}" />
+                        <TextBlock Grid.Row="2" Style="{StaticResource Cmd}" Text="USHD" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Desc}" Text="{ui:T help.ushd}" />
+                        <TextBlock Grid.Row="3" Style="{StaticResource Cmd}" Text="SSHD" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource Desc}" Text="{ui:T help.sshd}" />
+                        <TextBlock Grid.Row="4" Style="{StaticResource Cmd}" Text="-SHD, -SSHD" />
+                        <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource Desc}" Text="{ui:T help.nodlg}" />
+                    </Grid>
+                </Expander>
             </StackPanel>
         </ScrollViewer>
 
