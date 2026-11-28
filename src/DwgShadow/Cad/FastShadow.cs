@@ -178,7 +178,6 @@ namespace DwgShadow.Cad
             readonly ShadowSettings _s;
             readonly PathsD[] _footprints;
             readonly bool _partial;
-            readonly double _textHeight;
             readonly short _color;
             Point3d _cur;
             bool _hasPoint;
@@ -192,9 +191,6 @@ namespace DwgShadow.Cad
                 _footprints = input.Buildings.Select(SafeFootprint).ToArray();
                 _partial = input.Labeled.Any(x => x) && input.Labeled.Any(x => !x);
                 _color = s.ColorIndex >= 1 && s.ColorIndex <= 255 ? s.ColorIndex : (short)8;
-                double viewSize = 100;
-                try { viewSize = Convert.ToDouble(Autodesk.AutoCAD.ApplicationServices.Core.Application.GetSystemVariable("VIEWSIZE")); } catch { }
-                _textHeight = viewSize / 60.0;
             }
 
             static PathsD SafeFootprint(Building b)
@@ -256,6 +252,7 @@ namespace DwgShadow.Cad
             {
                 if (!TryGetDirection(out ShadowDirection dir, out double hMax, out double length)) return;
                 SubEntityTraits t = wd.SubEntityTraits;
+                t.LineWeight = LineWeight.LineWeight000;   // thin outlines: shadows, not strokes
                 bool fill = _input.Buildings.Count <= FillLimit;
 
                 for (int i = 0; i < _input.Buildings.Count; i++)
@@ -284,11 +281,6 @@ namespace DwgShadow.Cad
                     }
                 }
 
-                // Readout next to the cursor
-                t.Color = 7;
-                string info = L.F("fs.info", hMax, length / _s.UnitsPerMeter, dir.AltitudeDeg);
-                var at = new Point3d(_cur.X + _textHeight, _cur.Y + _textHeight, _cur.Z);
-                wd.Geometry.Text(at, Vector3d.ZAxis, Vector3d.XAxis, _textHeight, 1.0, 0.0, info);
             }
 
             static Point3dCollection Points(PathD p, bool close)

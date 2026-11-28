@@ -208,6 +208,7 @@ namespace DwgShadow.Cad
             pl.Closed = true;
             pl.Layer = layer;
             pl.ColorIndex = color;
+            pl.LineWeight = LineWeight.LineWeight000;   // a shadow has no stroke: thinnest outline
             ObjectId id = _space.AppendEntity(pl);
             _tr.AddNewlyCreatedDBObject(pl, true);
             ShadowTags.Write(_tr, pl, sources);

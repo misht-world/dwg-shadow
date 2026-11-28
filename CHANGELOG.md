@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org/); the version is set once in `src/DwgShadow/DwgShadow.csproj`.
 
+## [1.3.0] — 2026-11-28
+
+### Added
+- **`SHDUPDATE`** — rebuilds the shadows on the shadow layer after heights or contours changed. Each building keeps the sun it was built with; its height comes from its label (unlabelled buildings keep their previous height); shadows of deleted buildings are removed.
+
+### Changed
+- Shadow outlines are drawn with the thinnest line weight (0.00), in the result and in the `FSHD` preview, so shadows look like shadows, not strokes.
+- The `FSHD` preview no longer shows a text readout next to the cursor.
+
 ## [1.2.0] — 2026-11-28
 
 ### Added
@@ -52,4 +61,5 @@ First release. A rewrite of the old Python/COM script (`old/`) as an in-process 
 [1.1.1]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.1.1
 [1.1.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.1.0
 [1.0.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.0.0
+[1.3.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.3.0
 [1.2.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.2.0

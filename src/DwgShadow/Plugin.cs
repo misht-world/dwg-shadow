@@ -50,6 +50,10 @@ namespace DwgShadow
             ShadowRunner.Fast(doc, s, () => Settings.Save(s));
         });
 
+        /// <summary>Rebuilds the shadows on the shadow layer after heights (labels) or contours changed.</summary>
+        [CommandMethod("DWGSHADOW", "SHDUPDATE", CommandFlags.Modal)]
+        public void UpdateShadows() => Guard("SHDUPDATE", doc => ShadowRunner.Update(doc, Settings.Load()));
+
         /// <summary>Any error goes to the command line and the log; AutoCAD keeps running.</summary>
         static void Guard(string name, Action<Document> action)
         {

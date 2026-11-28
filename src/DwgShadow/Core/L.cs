@@ -179,8 +179,8 @@ namespace DwgShadow.Core
                                 "The sun is below {0:0.#}° for the whole range. Change the date or time range."),
 
             // ---- command line
-            ["msg.loaded"] = ("DwgShadow {0} загружен. Команды: SHD — тени, FSHD — быстрые тени двумя точками, SHDSERIES — серия теней (-SHD, -SHDSERIES — без окна).",
-                              "DwgShadow {0} loaded. Commands: SHD — shadows, FSHD — quick shadows by two points, SHDSERIES — shadow series (-SHD, -SHDSERIES — no dialog)."),
+            ["msg.loaded"] = ("DwgShadow {0} загружен. Команды: SHD — тени, FSHD — быстрые тени двумя точками, SHDUPDATE — обновить тени, SHDSERIES — серия теней (-SHD, -SHDSERIES — без окна).",
+                              "DwgShadow {0} loaded. Commands: SHD — shadows, FSHD — quick shadows by two points, SHDUPDATE — update shadows, SHDSERIES — shadow series (-SHD, -SHDSERIES — no dialog)."),
             ["msg.prefix"] = ("Тени: ", "Shadows: "),
             ["msg.error"] = ("ошибка — {0}\nПодробности в журнале: {1}", "error — {0}\nDetails in the log: {1}"),
             ["msg.belowh"] = ("солнце под горизонтом ({0:0.0}°). Построение отменено.", "the sun is below the horizon ({0:0.0}°). Cancelled."),
@@ -218,9 +218,11 @@ namespace DwgShadow.Core
             ["fs.labels.none"] = ("подписей нет — все здания по {0:0.#} эт. ({1:0.#} м).", "no labels — all buildings {0:0.#} floors ({1:0.#} m)."),
             ["fs.labels.some"] = ("подписи есть у {0} из {1} зданий; остальные {2} — по {3:0.#} эт. ({4:0.#} м), они подсвечены. «Этажность» — изменить.",
                                   "{0} of {1} buildings have labels; the other {2} get {3:0.#} floors ({4:0.#} m) and are highlighted. Use \"Floors\" to change it."),
-            ["fs.info"] = ("H {0:0.#} м → тень {1:0.#} м · солнце {2:0.0}°", "H {0:0.#} m → shadow {1:0.#} m · sun {2:0.0}°"),
             ["fs.done"] = ("направление {0:0.0}°, тень самого высокого здания ({1:0.#} м) = {2:0.#} м, высота солнца {3:0.0}°.",
                            "direction {0:0.0}°, shadow of the tallest building ({1:0.#} m) = {2:0.#} m, sun altitude {3:0.0}°."),
+            ["up.none"] = ("на слое «{0}» нет теней DwgShadow — обновлять нечего.", "no DwgShadow shadows on layer \"{0}\" — nothing to update."),
+            ["up.done"] = ("обновлено зданий: {0}; изменилась высота по подписи: {1}; удалены тени снесённых зданий: {2}.",
+                           "{0} buildings updated; height changed by label: {1}; shadows of deleted buildings removed: {2}."),
             ["fs.zero"] = ("вектор нулевой длины — построение отменено.", "zero-length vector — cancelled."),
         };
     }
