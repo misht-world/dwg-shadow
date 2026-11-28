@@ -10,7 +10,7 @@ using DwgShadow.Core;
 namespace DwgShadow.Cad
 {
     /// <summary>Build scenario: read → compute → write. Runs in command context.</summary>
-    public static class ShadowRunner
+    public static partial class ShadowRunner
     {
         /// <summary>Series colours from morning to evening (ACI).</summary>
         static readonly short[] SeriesColors = { 5, 150, 4, 130, 3, 90, 2, 40, 30, 20, 1, 240, 6, 200 };
@@ -21,6 +21,8 @@ namespace DwgShadow.Cad
             public List<Building> Buildings;
             public int Skipped;
             public int DefaultHeight;
+            /// <summary>Per building: height came from a label (or from a kept neighbour), not the default.</summary>
+            public List<bool> Labeled = new List<bool>();
         }
 
         /// <summary>Which buildings to build and which previous objects to remove.</summary>
@@ -296,8 +298,10 @@ namespace DwgShadow.Cad
 
             int defaults = 0;
             plan.Kept = 0;
+            var labeled = new List<bool>();
             foreach (Building b in buildings)
             {
+                labeled.Add(true);
                 // A neighbour that was not picked is rebuilt exactly as before — its own height and sun.
                 ObjectId id = contours[b.SourceIndex].Id;
                 if (!plan.Picked.Contains(id) && plan.Stored.TryGetValue(id, out SourceRef prev) && prev.HasParams)
@@ -312,10 +316,11 @@ namespace DwgShadow.Cad
                 else
                 {
                     b.HeightM = s.FixedHeightM;
+                    labeled[labeled.Count - 1] = false;
                     if (labelValues != null) defaults++;
                 }
             }
-            return new Input { Contours = contours, Buildings = buildings, Skipped = skipped, DefaultHeight = defaults };
+            return new Input { Contours = contours, Buildings = buildings, Skipped = skipped, DefaultHeight = defaults, Labeled = labeled };
         }
 
         /// <summary>Source contours (outline + courtyards) of the given buildings with the parameters used.</summary>

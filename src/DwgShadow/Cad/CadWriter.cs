@@ -304,8 +304,9 @@ namespace DwgShadow.Cad
                 if (_tr.GetObject(id, OpenMode.ForRead) is Entity e && layers.Contains(e.Layer)) { target = id; break; }
             }
             // Two passes keep hatches under the outlines: [... hatches, outlines, buildings ...]
-            var hatches = new ObjectIdCollection(_hatches.Where(id => !id.IsErased).ToArray());
-            var outlines = new ObjectIdCollection(_outlines.Where(id => !id.IsErased).ToArray());
+            // ObjectIdCollection(empty array) throws in AutoCAD — build the collections item by item.
+            var hatches = Collection(_hatches);
+            var outlines = Collection(_outlines);
             if (target.IsNull)
             {
                 if (outlines.Count > 0) dot.MoveToBottom(outlines);
@@ -316,6 +317,13 @@ namespace DwgShadow.Cad
                 if (hatches.Count > 0) dot.MoveBelow(hatches, target);
                 if (outlines.Count > 0) dot.MoveBelow(outlines, target);
             }
+        }
+
+        static ObjectIdCollection Collection(IEnumerable<ObjectId> ids)
+        {
+            var c = new ObjectIdCollection();
+            foreach (ObjectId id in ids) if (!id.IsErased) c.Add(id);
+            return c;
         }
     }
 }

@@ -179,8 +179,8 @@ namespace DwgShadow.Core
                                 "The sun is below {0:0.#}° for the whole range. Change the date or time range."),
 
             // ---- command line
-            ["msg.loaded"] = ("DwgShadow {0} загружен. Команды: SHD — тени, SHDSERIES — серия теней (-SHD, -SHDSERIES — без окна).",
-                              "DwgShadow {0} loaded. Commands: SHD — shadows, SHDSERIES — shadow series (-SHD, -SHDSERIES — no dialog)."),
+            ["msg.loaded"] = ("DwgShadow {0} загружен. Команды: SHD — тени, FSHD — быстрые тени двумя точками, SHDSERIES — серия теней (-SHD, -SHDSERIES — без окна).",
+                              "DwgShadow {0} loaded. Commands: SHD — shadows, FSHD — quick shadows by two points, SHDSERIES — shadow series (-SHD, -SHDSERIES — no dialog)."),
             ["msg.prefix"] = ("Тени: ", "Shadows: "),
             ["msg.error"] = ("ошибка — {0}\nПодробности в журнале: {1}", "error — {0}\nDetails in the log: {1}"),
             ["msg.belowh"] = ("солнце под горизонтом ({0:0.0}°). Построение отменено.", "the sun is below the horizon ({0:0.0}°). Cancelled."),
@@ -207,6 +207,21 @@ namespace DwgShadow.Core
             ["msg.s.none"] = ("во всём интервале солнце ниже {0:0.#}°. Построение отменено.", "the sun is below {0:0.#}° for the whole range. Cancelled."),
             ["msg.s.done"] = ("серия {0:dd.MM.yyyy}: моментов {1} ({2}–{3}), контуров {4}.", "series {0:yyyy-MM-dd}: {1} times ({2}–{3}), {4} contours."),
             ["msg.s.low"] = ("пропущены моменты с низким солнцем (< {0:0.#}°): {1}.", "times with low sun skipped (< {0:0.#}°): {1}."),
+
+            // ---- FSHD (fast shadow by two points)
+            ["fs.p1"] = ("\nНачальная точка вектора тени", "\nStart point of the shadow vector"),
+            ["fs.p2"] = ("\nКонец вектора — тень самого высокого здания", "\nEnd of the vector — shadow of the tallest building"),
+            ["fs.kw.floors"] = ("Этажность", "Floors"),
+            ["fs.kw.select"] = ("Выбрать", "Select"),
+            ["fs.floors"] = ("\nЭтажность зданий без подписи", "\nFloors of buildings without a label"),
+            ["fs.labels.all"] = ("все {0} зданий — по подписям.", "all {0} buildings use their labels."),
+            ["fs.labels.none"] = ("подписей нет — все здания по {0:0.#} эт. ({1:0.#} м).", "no labels — all buildings {0:0.#} floors ({1:0.#} m)."),
+            ["fs.labels.some"] = ("подписи есть у {0} из {1} зданий; остальные {2} — по {3:0.#} эт. ({4:0.#} м), они подсвечены. «Этажность» — изменить.",
+                                  "{0} of {1} buildings have labels; the other {2} get {3:0.#} floors ({4:0.#} m) and are highlighted. Use \"Floors\" to change it."),
+            ["fs.info"] = ("H {0:0.#} м → тень {1:0.#} м · солнце {2:0.0}°", "H {0:0.#} m → shadow {1:0.#} m · sun {2:0.0}°"),
+            ["fs.done"] = ("направление {0:0.0}°, тень самого высокого здания ({1:0.#} м) = {2:0.#} м, высота солнца {3:0.0}°.",
+                           "direction {0:0.0}°, shadow of the tallest building ({1:0.#} m) = {2:0.#} m, sun altitude {3:0.0}°."),
+            ["fs.zero"] = ("вектор нулевой длины — построение отменено.", "zero-length vector — cancelled."),
         };
     }
 }

@@ -42,6 +42,14 @@ namespace DwgShadow
         [CommandMethod("DWGSHADOW", "-SHDSERIES", CommandFlags.Modal)]
         public void SeriesNoDialog() => Guard("-SHDSERIES", doc => ShadowRunner.BuildSeries(doc, Settings.Load()));
 
+        /// <summary>Fast shadow: two points set direction and length, live preview while dragging.</summary>
+        [CommandMethod("DWGSHADOW", "FSHD", CommandFlags.Modal)]
+        public void FastShadow() => Guard("FSHD", doc =>
+        {
+            ShadowSettings s = Settings.Load();
+            ShadowRunner.Fast(doc, s, () => Settings.Save(s));
+        });
+
         /// <summary>Any error goes to the command line and the log; AutoCAD keeps running.</summary>
         static void Guard(string name, Action<Document> action)
         {

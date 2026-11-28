@@ -16,13 +16,14 @@
     <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.0" SeriesMax="R24.3" />
     <ComponentEntry AppName="DwgShadow"
                     ModuleName="./Contents/Win64/DwgShadow.dll"
-                    AppDescription="Building shadows: SHD, SHDSERIES"
+                    AppDescription="Building shadows: SHD, FSHD, SHDSERIES"
                     LoadOnAutoCADStartup="True">
       <Commands GroupName="DWGSHADOW">
         <Command Global="SHD" Local="SHD" />
         <Command Global="SHDSERIES" Local="SHDSERIES" />
         <Command Global="-SHD" Local="-SHD" />
         <Command Global="-SHDSERIES" Local="-SHDSERIES" />
+        <Command Global="FSHD" Local="FSHD" />
       </Commands>
     </ComponentEntry>
   </Components>

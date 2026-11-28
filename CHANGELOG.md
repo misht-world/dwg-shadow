@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The project follows [Semantic Versioning](https://semver.org/); the version is set once in `src/DwgShadow/DwgShadow.csproj`.
 
+## [1.2.0] — 2026-11-28
+
+### Added
+- **`FSHD` — fast shadow by two points.** Pick a start point and drag: the shadows of all buildings follow the cursor in a live preview. The vector sets the shadow direction and the shadow length of the tallest building; other buildings scale by their own height. Heights come from labels where present and from the default floors elsewhere; when only some buildings have labels, the unlabelled ones are highlighted and reported, and the **Floors** option changes their floors during the command. **Select** picks buildings instead of the whole layer. Shadows being replaced are hidden during the drag and come back on Esc. The result is tagged like `SHD`, so rebuilds keep working.
+
+### Fixed
+- Building shadows with the hatch turned off failed with an error ("Index was outside the bounds of the array") when placing shadows below buildings.
+
 ## [1.1.1] — 2026-11-17
 
 ### Fixed
@@ -44,3 +52,4 @@ First release. A rewrite of the old Python/COM script (`old/`) as an in-process 
 [1.1.1]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.1.1
 [1.1.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.1.0
 [1.0.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.0.0
+[1.2.0]: https://github.com/misht-world/dwg-shadow/releases/tag/v1.2.0

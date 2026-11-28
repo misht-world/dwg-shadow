@@ -31,11 +31,22 @@ You don't always need a 3D model to show shadows. For a presentation sheet, a qu
 
 ![Shadow series](docs/series-en.png)
 
+## Fast shadow (FSHD)
+
+For good-looking plans when no exact date or time is needed:
+
+1. Type `FSHD` and pick any start point.
+2. Move the cursor: the shadows of all buildings follow it live. The vector sets the shadow direction and the shadow length of the **tallest** building; every other building scales by its own height, so floor proportions are kept.
+3. Click to place the shadows. They are merged, cut out of the buildings and tagged exactly as with `SHD`, so later rebuilds work the same way.
+
+Heights come from labels inside the contours where there are any. Buildings without a label get the default floors. If only some buildings have labels, the unlabelled ones are highlighted in red during the preview and the command line says how many there are. The **Floors** option changes their floors on the fly. **Select** picks buildings instead of using the whole layer.
+
 ## Commands
 
 | Command | Action |
 |---|---|
 | `SHD` | Shadow dialog |
+| `FSHD` | Fast shadow: pick two points, see the shadows follow the cursor |
 | `SHDSERIES` | Shadow series dialog |
 | `-SHD`, `-SHDSERIES` | Same without a dialog, using the last saved settings (scripts, quick rebuilds) |
 
