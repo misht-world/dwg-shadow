@@ -11,6 +11,9 @@ The project follows [Semantic Versioning](https://semver.org/); the version is s
 ### Added
 - "Commands" section in the `SHD` dialog: a short reference of all commands.
 
+### Fixed
+- The release archive stored paths with `\` (Windows PowerShell 5.1 `Compress-Archive`), so some unzip tools extracted flat file names. Paths now use `/`.
+
 ## [1.3.0] — 2026-11-28
 
 ### Added

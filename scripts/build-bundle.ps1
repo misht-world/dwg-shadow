@@ -33,7 +33,16 @@ Copy-Item (Join-Path $PSScriptRoot 'release\*') $stage
 Copy-Item (Join-Path $root 'LICENSE') $stage
 $zip = Join-Path $dist "DwgShadow-v$version.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
+# Not Compress-Archive: in Windows PowerShell 5.1 it stores paths with '\', which other unzip tools
+# extract as flat file names. Entries are written with '/' as the zip format requires.
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$archive = [IO.Compression.ZipFile]::Open($zip, [IO.Compression.ZipArchiveMode]::Create)
+try {
+    foreach ($file in Get-ChildItem $stage -Recurse -File) {
+        $entry = $file.FullName.Substring($stage.Length + 1).Replace('\', '/')
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, $entry, [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+    }
+} finally { $archive.Dispose() }
 
 Write-Host "Version: $version"
 Write-Host "Bundle:  $bundle"
